@@ -15,6 +15,7 @@ import javafx.scene.shape.Circle;
 
 import java.time.format.DateTimeFormatter;
 
+/** Le panneau de droite : les points et l'historique d'un client. */
 public class FicheController {
 
     static final DateTimeFormatter FORMAT_DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -44,6 +45,7 @@ public class FicheController {
         afficher(null);
     }
 
+    /** Sur l'écran Scan : un autre texte d'attente et des boutons sous les points. */
     void utiliserPourScan(Button... boutons) {
         vide.setText("En attente d'une carte");
         actions.getChildren().setAll(boutons);

@@ -9,8 +9,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+/** Toutes les requêtes SQL qui concernent les clients. */
 public class ClientDepot {
 
     private final Connection connection;
@@ -19,6 +22,7 @@ public class ClientDepot {
         this.connection = connection;
     }
 
+    /** Les clients, du passage le plus récent au plus ancien. */
     public List<Client> tous() throws SQLException {
         String sql = """
                 SELECT c.*, MAX(p.date) AS derniere_visite
@@ -30,20 +34,13 @@ public class ClientDepot {
         try (PreparedStatement ps = connection.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                String visite = rs.getString("derniere_visite");
-                clients.add(new Client(
-                        rs.getInt("id"),
-                        rs.getString("code_qr"),
-                        rs.getString("nom"),
-                        rs.getString("prenom"),
-                        rs.getInt("points"),
-                        LocalDate.parse(rs.getString("date_inscription")),
-                        visite == null ? null : LocalDate.parse(visite)));
+                clients.add(lire(rs));
             }
         }
         return clients;
     }
 
+    /** Le client qui a ce QR code, ou null si la carte est inconnue. */
     public Client parCodeQr(String codeQr) throws SQLException {
         String sql = """
                 SELECT c.*, MAX(p.date) AS derniere_visite
@@ -55,6 +52,37 @@ public class ClientDepot {
             ps.setString(1, codeQr);
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? lire(rs) : null;
+            }
+        }
+    }
+
+    /** Le nombre de passages par jour, depuis une date. Un jour sans passage n'y est pas. */
+    public Map<LocalDate, Integer> passagesParJour(LocalDate debut) throws SQLException {
+        String sql = """
+                SELECT date, COUNT(*) AS nombre
+                FROM passage
+                WHERE date >= ?
+                GROUP BY date""";
+        Map<LocalDate, Integer> passages = new HashMap<>();
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, debut.toString());
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    passages.put(LocalDate.parse(rs.getString("date")), rs.getInt("nombre"));
+                }
+            }
+        }
+        return passages;
+    }
+
+    /** Le nombre de récompenses données depuis une date. */
+    public int nombreRecompenses(LocalDate debut) throws SQLException {
+        String sql = "SELECT COUNT(*) AS nombre FROM recompense WHERE date >= ?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, debut.toString());
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getInt("nombre");
             }
         }
     }
@@ -86,6 +114,7 @@ public class ClientDepot {
                 "INSERT INTO recompense (client_id, date) VALUES (?, ?)");
     }
 
+    /** Fait les deux requêtes dans une transaction : les deux réussissent, ou aucune. */
     private void modifierPoints(int clientId, String sqlPoints, String sqlHistorique) throws SQLException {
         connection.setAutoCommit(false);
         try (PreparedStatement points = connection.prepareStatement(sqlPoints);
@@ -127,6 +156,7 @@ public class ClientDepot {
         }
     }
 
+    /** Les passages et les récompenses d'un client, du plus récent au plus ancien. */
     public List<Evenement> historique(int clientId, int maximum) throws SQLException {
         String sql = """
                 SELECT date, '+1 point' AS libelle, 0 AS ordre, id FROM passage WHERE client_id = ?

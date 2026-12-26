@@ -5,6 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+/** Ouvre la connexion SQLite et crée les tables si elles n'existent pas encore. */
 public class BaseDeDonnees implements AutoCloseable {
 
     private final Connection connection;

@@ -15,6 +15,7 @@ import javafx.stage.FileChooser;
 import java.io.File;
 import java.io.IOException;
 
+/** L'écran Nouveau : le formulaire à gauche, la carte créée à droite. */
 public class NouveauController {
 
     @FXML private TextField prenom;

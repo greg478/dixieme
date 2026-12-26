@@ -13,16 +13,19 @@ import java.io.IOException;
 public class App extends Application {
 
     private FideliteFacade facade;
+    private MenuController menu;
 
     @Override
     public void start(Stage stage) throws IOException {
         for (String police : new String[]{"400Regular", "500Medium", "600SemiBold"}) {
             Font.loadFont(App.class.getResourceAsStream("polices/Inter_" + police + ".ttf"), 14);
         }
-        facade = new FideliteFacade("fidelite.db");
+        // Avec l'argument « demo », on utilise les clients fictifs au lieu de la vraie base.
+        boolean demo = getParameters().getRaw().contains("demo");
+        facade = demo ? FideliteFacade.demo() : new FideliteFacade("fidelite.db");
 
         FXMLLoader chargeur = new FXMLLoader(App.class.getResource("menu.fxml"));
-        chargeur.setControllerFactory(type -> new MenuController(facade));
+        chargeur.setControllerFactory(type -> menu = new MenuController(facade));
 
         Scene scene = new Scene(chargeur.load(), 1280, 800);
         scene.getStylesheets().add(App.class.getResource("style.css").toExternalForm());
@@ -35,6 +38,9 @@ public class App extends Application {
 
     @Override
     public void stop() {
+        if (menu != null) {
+            menu.fermer();
+        }
         if (facade != null) {
             facade.close();
         }

@@ -11,6 +11,7 @@ import javafx.scene.control.*;
 
 import java.text.Normalizer;
 
+/** L'écran Clients : la recherche, le tableau et la fiche à droite. */
 public class ClientsController {
     @FXML
     private TextField recherche;

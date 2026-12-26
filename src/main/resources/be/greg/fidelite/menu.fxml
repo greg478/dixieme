@@ -17,9 +17,10 @@
         <VBox styleClass="menu">
             <HBox styleClass="logo">
                 <StackPane styleClass="logo-carre">
-                    <SVGPath content="M0 5l5 5 9-10" styleClass="logo-icone"/>
+                    <!-- 9 petits ronds autour d'un grand : le dixième passage -->
+                    <SVGPath content="M9.40 2.00a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M15.19 4.11a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M18.26 9.44a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M17.19 15.50a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M12.48 19.46a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M6.32 19.46a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M1.61 15.50a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M0.54 9.44a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M3.61 4.11a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0M7.00 11.00a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" styleClass="logo-icone"/>
                 </StackPane>
-                <Label text="Ton logo" styleClass="logo-texte"/>
+                <Label text="Dixième" styleClass="logo-texte"/>
             </HBox>
             <ToggleButton fx:id="boutonScan" text="Scan" onAction="#ouvrirScan" toggleGroup="$groupe" maxWidth="Infinity" styleClass="menu-bouton">
                 <graphic>

@@ -15,6 +15,11 @@ import java.awt.Dimension;
 import java.awt.image.BufferedImage;
 import java.util.function.Consumer;
 
+/**
+ * Lit la webcam et cherche des QR codes.
+ * Tout se passe dans un thread à part, sinon la fenêtre se bloquerait.
+ * Les résultats reviennent dans le thread de JavaFX grâce à Platform.runLater.
+ */
 class Camera {
 
     private static final int PAUSE_MS = 40;
@@ -98,6 +103,7 @@ class Camera {
         return meilleure;
     }
 
+    /** Le texte du QR code visible sur l'image, ou null s'il n'y en a pas. */
     private static String decoder(BufferedImage image) {
         try {
             var source = new BufferedImageLuminanceSource(image);

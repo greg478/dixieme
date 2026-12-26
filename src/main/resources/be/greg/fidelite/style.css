@@ -30,8 +30,8 @@
 }
 .logo { -fx-alignment: center-left; -fx-spacing: 12px; -fx-padding: 0 0 26px 8px; }
 .logo-carre { -fx-min-width: 32px; -fx-min-height: 32px; -fx-background-color: -violet; -fx-background-radius: 8px; }
-.logo-icone { -fx-fill: transparent; -fx-stroke: white; -fx-stroke-width: 2.5px; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
-.logo-texte { -fx-font-family: "Inter SemiBold"; -fx-font-size: 16px; }
+.logo-icone { -fx-fill: white; }
+.logo-texte { -fx-font-family: "Inter SemiBold"; -fx-font-size: 18px; }
 .menu-bouton {
     -fx-alignment: center-left;
     -fx-graphic-text-gap: 14px;
@@ -160,3 +160,16 @@
 .scan-titre { -fx-font-family: "Inter SemiBold"; -fx-font-size: 20px; -fx-padding: 28px 0 6px 0; }
 .bouton-succes { -fx-padding: 0 22px 0 22px; -fx-background-color: -vert; -fx-background-radius: 8px; -fx-font-family: "Inter SemiBold"; -fx-text-fill: white; -fx-cursor: hand; }
 .bouton-succes:hover, .bouton-succes:focus-visible { -fx-background-color: #106B49; }
+
+/* Écran Stats */
+.carte-chiffre { -fx-min-height: 120px; -fx-pref-width: 316px; -fx-alignment: center-left; -fx-padding: 0 24px 0 24px; -fx-spacing: 4px; }
+.chiffre { -fx-font-family: "Inter SemiBold"; -fx-font-size: 32px; }
+.carte-graphique { -fx-padding: 24px 23px 16px 23px; -fx-spacing: 4px; }
+.titre-bientot { -fx-font-family: "Inter SemiBold"; -fx-font-size: 16px; -fx-padding: 0 0 24px 0; }
+.chart { -fx-padding: 8px 0 0 0; }
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-bar { -fx-background-color: -violet; -fx-background-insets: 0; -fx-background-radius: 6px 6px 0 0; }
+.axis { -fx-tick-label-fill: -gris; -fx-tick-label-font-size: 13px; }
+.axis:left { -fx-border-color: transparent; }
+.axis:bottom { -fx-border-color: -trait transparent transparent transparent; }
+.nombre-barre { -fx-font-family: "Inter SemiBold"; -fx-font-size: 13px; }

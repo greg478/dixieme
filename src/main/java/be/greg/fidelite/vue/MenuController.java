@@ -11,7 +11,7 @@ import javafx.scene.layout.StackPane;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 
-
+/** La fenêtre principale : le menu à gauche et la page choisie à droite. */
 public class MenuController {
 
     @FXML private StackPane page;
@@ -22,6 +22,7 @@ public class MenuController {
 
     private final FideliteFacade facade;
 
+    /** L'écran Scan ouvert, ou null : il faut éteindre la caméra quand on le quitte. */
     private ScanController scan;
 
     public MenuController(FideliteFacade facade) {
@@ -51,7 +52,7 @@ public class MenuController {
 
     @FXML
     private void ouvrirStats() {
-        afficher(boutonStats, aVenir("Tableau de bord"));
+        afficher(boutonStats, charger("stats.fxml"));
     }
 
     public void fermer() {
@@ -93,6 +94,9 @@ public class MenuController {
         if (type == ScanController.class) {
             scan = new ScanController(facade,this::ouvrirNouveau);
             return scan;
+        }
+        if (type == StatsController.class) {
+            return new StatsController(facade);
         }
         throw new IllegalArgumentException("Contrôleur inconnu : " + type);
     }

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="24" xmlns:fx="http://javafx.com/fxml/1" fx:controller="be.greg.fidelite.vue.StatsController">
+    <HBox alignment="CENTER_LEFT" minHeight="40">
+        <Label text="Tableau de bord" styleClass="titre"/>
+    </HBox>
+    <HBox spacing="24">
+        <VBox styleClass="carte, carte-chiffre" HBox.hgrow="ALWAYS">
+            <Label fx:id="nombreClients" styleClass="chiffre"/>
+            <Label text="Clients au total" styleClass="texte-secondaire"/>
+        </VBox>
+        <VBox styleClass="carte, carte-chiffre" HBox.hgrow="ALWAYS">
+            <Label fx:id="nombrePassages" styleClass="chiffre"/>
+            <Label text="Passages cette semaine" styleClass="texte-secondaire"/>
+        </VBox>
+        <VBox styleClass="carte, carte-chiffre" HBox.hgrow="ALWAYS">
+            <Label fx:id="nombreRecompenses" styleClass="chiffre"/>
+            <Label text="Récompenses cette semaine" styleClass="texte-secondaire"/>
+        </VBox>
+    </HBox>
+    <HBox spacing="24" VBox.vgrow="ALWAYS">
+        <VBox styleClass="carte, carte-graphique" HBox.hgrow="ALWAYS">
+            <Label text="Passages par jour" styleClass="sous-titre"/>
+            <Label text="Cette semaine" styleClass="texte-secondaire"/>
+            <BarChart fx:id="graphique" animated="false" legendVisible="false" barGap="0" categoryGap="44"
+                      horizontalGridLinesVisible="false" verticalGridLinesVisible="false"
+                      horizontalZeroLineVisible="false" verticalZeroLineVisible="false" VBox.vgrow="ALWAYS">
+                <xAxis>
+                    <CategoryAxis tickMarkVisible="false" animated="false"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis fx:id="axeNombres" autoRanging="false" lowerBound="0" tickLabelsVisible="false"
+                                tickMarkVisible="false" minorTickVisible="false" animated="false"/>
+                </yAxis>
+            </BarChart>
+        </VBox>
+        <VBox styleClass="carte, fiche">
+            <Label text="Bientôt à 10" styleClass="titre-bientot"/>
+            <VBox fx:id="bientot" spacing="20"/>
+        </VBox>
+    </HBox>
+</VBox>

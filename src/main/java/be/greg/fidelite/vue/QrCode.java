@@ -12,6 +12,7 @@ import javafx.scene.paint.Color;
 import java.io.IOException;
 import java.nio.file.Path;
 
+/** Transforme un texte en image de QR code. */
 public final class QrCode {
 
     public static Image image(String texte, int taille) {
@@ -25,6 +26,7 @@ public final class QrCode {
         return image;
     }
 
+    /** Enregistre le QR code dans un fichier PNG. */
     public static void enregistrer(String texte, int taille, Path fichier) throws IOException {
         MatrixToImageWriter.writeToPath(pixels(texte, taille), "PNG", fichier);
     }
