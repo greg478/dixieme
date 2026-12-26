@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="24" xmlns:fx="http://javafx.com/fxml/1" fx:controller="be.greg.fidelite.vue.NouveauController">
+    <HBox alignment="CENTER_LEFT" minHeight="40">
+        <Label text="Nouveau client" styleClass="titre"/>
+    </HBox>
+    <HBox spacing="24" VBox.vgrow="ALWAYS">
+        <VBox styleClass="carte, formulaire" HBox.hgrow="ALWAYS">
+            <HBox spacing="16">
+                <VBox spacing="6" HBox.hgrow="ALWAYS" prefWidth="200">
+                    <Label text="Prénom *" styleClass="nom-champ"/>
+                    <TextField fx:id="prenom" onAction="#creer" styleClass="champ"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS" prefWidth="200">
+                    <Label text="Nom *" styleClass="nom-champ"/>
+                    <TextField fx:id="nom" onAction="#creer" styleClass="champ"/>
+                </VBox>
+            </HBox>
+            <VBox spacing="6">
+                <Label text="E-mail" styleClass="nom-champ"/>
+                <TextField fx:id="email" onAction="#creer" styleClass="champ"/>
+            </VBox>
+            <VBox spacing="6">
+                <Label text="Téléphone" styleClass="nom-champ"/>
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Label text="+32" styleClass="texte-secondaire" minWidth="-Infinity"/>
+                    <TextField fx:id="telephone" onAction="#creer" promptText="470 12 34 56" styleClass="champ" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+            <Label fx:id="message" styleClass="texte-moyen"/>
+            <StackPane>
+                <Button fx:id="boutonCreer" text="Créer la carte" onAction="#creer" maxWidth="Infinity" styleClass="bouton-principal"/>
+                <Button fx:id="boutonRecommencer" text="Nouveau client" onAction="#recommencer" maxWidth="Infinity" styleClass="bouton-secondaire"/>
+            </StackPane>
+        </VBox>
+        <StackPane styleClass="carte, fiche">
+            <Label fx:id="vide" text="Le QR code apparaîtra ici" styleClass="texte-secondaire"/>
+            <VBox fx:id="carte" spacing="12">
+                <VBox fx:id="zoneImpression">
+                    <Label fx:id="carteNom" styleClass="fiche-nom"/>
+                    <Label fx:id="carteDate" styleClass="texte-secondaire"/>
+                    <StackPane styleClass="cadre-qr">
+                        <ImageView fx:id="carteQr"/>
+                    </StackPane>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Button text="Imprimer" onAction="#imprimer" maxWidth="Infinity" styleClass="bouton-principal"/>
+                <Button text="Enregistrer" onAction="#enregistrer" maxWidth="Infinity" styleClass="bouton-secondaire"/>
+            </VBox>
+        </StackPane>
+    </HBox>
+</VBox>

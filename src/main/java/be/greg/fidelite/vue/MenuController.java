@@ -11,9 +11,10 @@ import javafx.scene.layout.StackPane;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 
+
 public class MenuController {
-    @FXML
-    private StackPane page;
+
+    @FXML private StackPane page;
     @FXML private ToggleButton boutonScan;
     @FXML private ToggleButton boutonNouveau;
     @FXML private ToggleButton boutonClients;
@@ -37,7 +38,7 @@ public class MenuController {
 
     @FXML
     private void ouvrirNouveau() {
-        afficher(boutonNouveau, aVenir("Nouveau client"));
+        afficher(boutonNouveau, charger("nouveau.fxml"));
     }
 
     @FXML
@@ -72,6 +73,9 @@ public class MenuController {
         }
         if (type == FicheController.class) {
             return new FicheController(facade);
+        }
+        if (type == NouveauController.class) {
+            return new NouveauController(facade);
         }
         throw new IllegalArgumentException("Contrôleur inconnu : " + type);
     }

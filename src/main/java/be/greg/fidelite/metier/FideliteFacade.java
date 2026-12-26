@@ -7,7 +7,9 @@ import be.greg.fidelite.model.Client;
 import be.greg.fidelite.model.Evenement;
 
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 public class FideliteFacade implements AutoCloseable {
 
@@ -29,6 +31,16 @@ public class FideliteFacade implements AutoCloseable {
             return clients.tous();
         } catch (SQLException e) {
             throw new IllegalStateException("Impossible de lire les clients", e);
+        }
+    }
+
+    public Client creerClient(String nom, String prenom, String email, String telephone) {
+        String codeQr = UUID.randomUUID().toString();
+        try {
+            int id = clients.ajouter(codeQr, nom, prenom, email, telephone);
+            return new Client(id, codeQr,nom, prenom, 0, LocalDate.now(), null);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Impossible de créer le client", e);
         }
     }
 

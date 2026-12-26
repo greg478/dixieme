@@ -115,3 +115,24 @@
 .scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; }
 .scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-shape: ""; -fx-padding: 0; }
 .scroll-bar .thumb { -fx-background-color: #C9CDD6; -fx-background-insets: 0; -fx-background-radius: 4px; }
+
+/* Écran Nouveau */
+.formulaire { -fx-padding: 24px 23px 23px 23px; -fx-spacing: 20px; }
+.nom-champ { -fx-font-family: "Inter Medium"; }
+.formulaire .champ { -fx-min-height: 44px; }
+.champ:disabled { -fx-opacity: 1; -fx-background-color: -fond; }
+.message-erreur { -fx-text-fill: -rouge; }
+.message-succes { -fx-text-fill: -vert; }
+.bouton-secondaire {
+    -fx-min-height: 40px;
+    -fx-padding: 0 22px 0 22px;
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: #C9CDD6;
+    -fx-border-radius: 8px;
+    -fx-font-family: "Inter SemiBold";
+    -fx-text-fill: -texte;
+    -fx-cursor: hand;
+}
+.bouton-secondaire:hover, .bouton-secondaire:focus-visible { -fx-background-color: -fond; }
+.cadre-qr { -fx-padding: 24px 0 0 0; }
