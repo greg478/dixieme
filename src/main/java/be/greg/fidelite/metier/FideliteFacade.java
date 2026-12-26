@@ -44,6 +44,32 @@ public class FideliteFacade implements AutoCloseable {
         }
     }
 
+    public Client trouverParQrCode(String codeQr) {
+        try {
+            return clients.parCodeQr(codeQr);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Impossible de chercher la carte", e);
+        }
+    }
+
+    public Client ajouterPoint(Client client) {
+        try {
+            clients.ajouterPoint(client.id());
+            return clients.parCodeQr(client.codeQr());
+        } catch (SQLException e) {
+            throw new IllegalStateException("Impossible d'ajouter le point", e);
+        }
+    }
+
+    public Client donnerRecompense(Client client) {
+        try {
+            clients.donnerRecompense(client.id());
+            return clients.parCodeQr(client.codeQr());
+        } catch (SQLException e) {
+            throw new IllegalStateException("Impossible de donner la récompense", e);
+        }
+    }
+
     public List<Evenement> historique(Client client, int maximum) {
         try {
             return clients.historique(client.id(),maximum);

@@ -4,10 +4,8 @@ import be.greg.fidelite.metier.FideliteFacade;
 import be.greg.fidelite.model.Client;
 import be.greg.fidelite.model.Evenement;
 import javafx.fxml.FXML;
-import javafx.scene.control.ButtonBar;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.Dialog;
-import javafx.scene.control.Label;
+import javafx.geometry.Insets;
+import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -18,6 +16,7 @@ import javafx.scene.shape.Circle;
 import java.time.format.DateTimeFormatter;
 
 public class FicheController {
+
     static final DateTimeFormatter FORMAT_DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final int LIGNES_HISTORIQUE = 8;
 
@@ -30,6 +29,8 @@ public class FicheController {
     @FXML private Label points;
     @FXML private Label message;
     @FXML private VBox historique;
+    @FXML private VBox actions;
+    @FXML private Button boutonQr;
 
     private final FideliteFacade facade;
     private Client client;
@@ -41,6 +42,14 @@ public class FicheController {
     @FXML
     private void initialize() {
         afficher(null);
+    }
+
+    void utiliserPourScan(Button... boutons) {
+        vide.setText("En attente d'une carte");
+        actions.getChildren().setAll(boutons);
+        VBox.setMargin(actions, new Insets(16, 0, 0, 0));
+        boutonQr.setVisible(false);
+        boutonQr.setManaged(false);
     }
 
     /** Affiche un client, ou « Sélectionnez un client » si on reçoit null. */

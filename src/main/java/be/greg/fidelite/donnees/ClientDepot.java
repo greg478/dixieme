@@ -44,6 +44,68 @@ public class ClientDepot {
         return clients;
     }
 
+    public Client parCodeQr(String codeQr) throws SQLException {
+        String sql = """
+                SELECT c.*, MAX(p.date) AS derniere_visite
+                FROM client c
+                LEFT JOIN passage p ON p.client_id = c.id
+                WHERE c.code_qr = ?
+                GROUP BY c.id""";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, codeQr);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? lire(rs) : null;
+            }
+        }
+    }
+
+    /** Transforme la ligne actuelle du résultat en Client. */
+    private Client lire(ResultSet rs) throws SQLException {
+        String visite = rs.getString("derniere_visite");
+        return new Client(
+                rs.getInt("id"),
+                rs.getString("code_qr"),
+                rs.getString("nom"),
+                rs.getString("prenom"),
+                rs.getInt("points"),
+                LocalDate.parse(rs.getString("date_inscription")),
+                visite == null ? null : LocalDate.parse(visite));
+    }
+
+    /** Enregistre un passage et ajoute 1 point. */
+    public void ajouterPoint(int clientId) throws SQLException {
+        modifierPoints(clientId,
+                "UPDATE client SET points = points + 1 WHERE id = ? AND points < 10",
+                "INSERT INTO passage (client_id, date) VALUES (?, ?)");
+    }
+
+    /** Enregistre une récompense et remet les points à 0. */
+    public void donnerRecompense(int clientId) throws SQLException {
+        modifierPoints(clientId,
+                "UPDATE client SET points = 0 WHERE id = ? AND points = 10",
+                "INSERT INTO recompense (client_id, date) VALUES (?, ?)");
+    }
+
+    private void modifierPoints(int clientId, String sqlPoints, String sqlHistorique) throws SQLException {
+        connection.setAutoCommit(false);
+        try (PreparedStatement points = connection.prepareStatement(sqlPoints);
+             PreparedStatement historique = connection.prepareStatement(sqlHistorique)) {
+            points.setInt(1, clientId);
+            if (points.executeUpdate() != 1) {
+                throw new SQLException("Les points de ce client ne permettent pas cette action");
+            }
+            historique.setInt(1, clientId);
+            historique.setString(2, LocalDate.now().toString());
+            historique.executeUpdate();
+            connection.commit();
+        } catch (SQLException e) {
+            connection.rollback();
+            throw e;
+        } finally {
+            connection.setAutoCommit(true);
+        }
+    }
+
     /** Ajoute un client et renvoie son id. */
     public int ajouter(String codeQr, String nom, String prenom,
                        String email, String telephone) throws SQLException {
@@ -86,4 +148,6 @@ public class ClientDepot {
         }
         return evenements;
     }
+
+
 }

@@ -15,11 +15,12 @@
         <HBox fx:id="ronds" styleClass="ronds"/>
         <Label fx:id="points" styleClass="fiche-points"/>
         <Label fx:id="message" styleClass="texte-secondaire"/>
+        <VBox fx:id="actions" styleClass="actions"/>
         <Region minHeight="24"/>
         <Region styleClass="separateur"/>
         <Label text="Historique" styleClass="sous-titre"/>
         <VBox fx:id="historique" styleClass="historique"/>
         <Region VBox.vgrow="ALWAYS"/>
-        <Button text="Voir le QR code" onAction="#voirQrCode" maxWidth="Infinity" styleClass="bouton-principal"/>
+        <Button fx:id="boutonQr" text="Voir le QR code" onAction="#voirQrCode" maxWidth="Infinity" styleClass="bouton-principal"/>
     </VBox>
 </StackPane>

@@ -22,6 +22,8 @@ public class MenuController {
 
     private final FideliteFacade facade;
 
+    private ScanController scan;
+
     public MenuController(FideliteFacade facade) {
         this.facade = facade;
     }
@@ -33,7 +35,8 @@ public class MenuController {
 
     @FXML
     private void ouvrirScan() {
-        afficher(boutonScan, aVenir("Scan"));
+        fermer();
+        afficher(boutonScan, charger("scan.fxml"));
     }
 
     @FXML
@@ -51,7 +54,17 @@ public class MenuController {
         afficher(boutonStats, aVenir("Tableau de bord"));
     }
 
+    public void fermer() {
+        if (scan != null) {
+            scan.arreter();
+            scan = null;
+        }
+    }
+
     private void afficher(ToggleButton bouton, Node contenu) {
+        if (bouton != boutonScan) {
+            fermer();
+        }
         bouton.setSelected(true);
         page.getChildren().setAll(contenu);
     }
@@ -76,6 +89,10 @@ public class MenuController {
         }
         if (type == NouveauController.class) {
             return new NouveauController(facade);
+        }
+        if (type == ScanController.class) {
+            scan = new ScanController(facade,this::ouvrirNouveau);
+            return scan;
         }
         throw new IllegalArgumentException("Contrôleur inconnu : " + type);
     }
