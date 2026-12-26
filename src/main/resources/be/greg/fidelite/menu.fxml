@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="be.greg.fidelite.vue.MenuController">
+    <fx:define>
+        <ToggleGroup fx:id="groupe"/>
+    </fx:define>
+    <left>
+        <VBox styleClass="menu">
+            <HBox styleClass="logo">
+                <StackPane styleClass="logo-carre">
+                    <SVGPath content="M0 5l5 5 9-10" styleClass="logo-icone"/>
+                </StackPane>
+                <Label text="Ton logo" styleClass="logo-texte"/>
+            </HBox>
+            <ToggleButton fx:id="boutonScan" text="Scan" onAction="#ouvrirScan" toggleGroup="$groupe" maxWidth="Infinity" styleClass="menu-bouton">
+                <graphic>
+                    <SVGPath content="M0 4v-4h4M12 0h4v4M16 12v4h-4M4 16h-4v-4M3 8h10" styleClass="menu-icone"/>
+                </graphic>
+            </ToggleButton>
+            <ToggleButton fx:id="boutonNouveau" text="Nouveau" onAction="#ouvrirNouveau" toggleGroup="$groupe" maxWidth="Infinity" styleClass="menu-bouton">
+                <graphic>
+                    <SVGPath content="M8 0v16M0 8h16" styleClass="menu-icone"/>
+                </graphic>
+            </ToggleButton>
+            <ToggleButton fx:id="boutonClients" text="Clients" onAction="#ouvrirClients" toggleGroup="$groupe" maxWidth="Infinity" styleClass="menu-bouton">
+                <graphic>
+                    <SVGPath content="M8 0a4 4 0 1 0 0.01 0M0 17c0-4 3.5-6 8-6s8 2 8 6" styleClass="menu-icone"/>
+                </graphic>
+            </ToggleButton>
+            <ToggleButton fx:id="boutonStats" text="Stats" onAction="#ouvrirStats" toggleGroup="$groupe" maxWidth="Infinity" styleClass="menu-bouton">
+                <graphic>
+                    <SVGPath content="M1 16v-6M8 16v-15M15 16v-10" styleClass="menu-icone"/>
+                </graphic>
+            </ToggleButton>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="page" styleClass="page"/>
+    </center>
+</BorderPane>

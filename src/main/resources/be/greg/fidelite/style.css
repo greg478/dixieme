@@ -1,0 +1,117 @@
+/* Les couleurs de la maquette : à changer ici, et toute l'app suit. */
+.root {
+    -violet: #5B4BDB;
+    -violet-fonce: #4A3BC4;
+    -violet-clair: #EEECFB;
+    -fond: #F6F7F9;
+    -trait: #E3E5EA;
+    -texte: #1A1D26;
+    -gris: #667085;
+    -vert: #16835B;
+    -rouge: #D92D3A;
+
+    -fx-font-family: "Inter";
+    -fx-font-size: 14px;
+    -fx-background-color: -fond;
+    -fx-focus-color: -violet;
+    -fx-faint-focus-color: transparent;
+}
+.label { -fx-text-fill: -texte; }
+
+/* Menu */
+.menu {
+    -fx-pref-width: 220px;
+    -fx-min-width: 220px;
+    -fx-padding: 28px 12px 12px 12px;
+    -fx-spacing: 4px;
+    -fx-background-color: white;
+    -fx-border-color: -trait;
+    -fx-border-width: 0 1px 0 0;
+}
+.logo { -fx-alignment: center-left; -fx-spacing: 12px; -fx-padding: 0 0 26px 8px; }
+.logo-carre { -fx-min-width: 32px; -fx-min-height: 32px; -fx-background-color: -violet; -fx-background-radius: 8px; }
+.logo-icone { -fx-fill: transparent; -fx-stroke: white; -fx-stroke-width: 2.5px; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+.logo-texte { -fx-font-family: "Inter SemiBold"; -fx-font-size: 16px; }
+.menu-bouton {
+    -fx-alignment: center-left;
+    -fx-graphic-text-gap: 14px;
+    -fx-min-height: 44px;
+    -fx-padding: 0 16px 0 16px;
+    -fx-background-color: transparent;
+    -fx-background-radius: 8px;
+    -fx-font-family: "Inter Medium";
+    -fx-font-size: 15px;
+    -fx-text-fill: -gris;
+    -fx-cursor: hand;
+}
+.menu-icone { -fx-fill: transparent; -fx-stroke: -gris; -fx-stroke-width: 1.75px; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+.menu-bouton:hover, .menu-bouton:focus-visible { -fx-background-color: -fond; }
+.menu-bouton:selected { -fx-background-color: -violet-clair; -fx-text-fill: -violet; -fx-font-family: "Inter SemiBold"; }
+.menu-bouton:selected .menu-icone { -fx-stroke: -violet; }
+
+/* Éléments communs */
+.page { -fx-padding: 32px; }
+.titre { -fx-font-family: "Inter SemiBold"; -fx-font-size: 24px; }
+.sous-titre { -fx-font-family: "Inter SemiBold"; -fx-font-size: 16px; }
+.texte-secondaire { -fx-text-fill: -gris; }
+.texte-moyen { -fx-font-family: "Inter Medium"; }
+.carte { -fx-background-color: white; -fx-background-radius: 12px; -fx-border-color: -trait; -fx-border-radius: 12px; }
+.separateur { -fx-min-height: 1px; -fx-max-height: 1px; -fx-background-color: -trait; }
+.bouton-principal {
+    -fx-min-height: 40px;
+    -fx-padding: 0 22px 0 22px;
+    -fx-background-color: -violet;
+    -fx-background-radius: 8px;
+    -fx-font-family: "Inter SemiBold";
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+}
+.bouton-principal:hover, .bouton-principal:focus-visible { -fx-background-color: -violet-fonce; }
+.champ {
+    -fx-min-height: 40px;
+    -fx-padding: 0 14px 0 14px;
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-border-color: -trait;
+    -fx-border-radius: 8px;
+    -fx-prompt-text-fill: -gris;
+}
+.champ:focused { -fx-border-color: -violet; }
+
+/* Tableau */
+.carte-tableau { -fx-padding: 1px; }
+.zone-recherche { -fx-padding: 15px 23px 8px 23px; }
+.compteur { -fx-text-fill: -gris; -fx-font-size: 13px; -fx-padding: 14px 23px 16px 23px; }
+.table-view { -fx-background-color: transparent; -fx-padding: 0; -fx-fixed-cell-size: 51px; }
+.table-view .column-header-background, .table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 40px;
+}
+.table-view .column-header-background { -fx-border-color: -trait; -fx-border-width: 0 0 1px 0; }
+.table-view .column-header .label { -fx-alignment: center-left; -fx-text-fill: -gris; -fx-font-family: "Inter Medium"; -fx-font-size: 13px; -fx-padding: 0 0 0 23px; }
+.table-row-cell { -fx-background-color: white; -fx-border-color: -trait; -fx-border-width: 0 0 1px 0; -fx-cursor: hand; }
+.table-row-cell:empty { -fx-border-color: transparent; -fx-cursor: default; }
+.table-row-cell:filled:hover { -fx-background-color: -fond; }
+.table-row-cell:filled:selected { -fx-background-color: -violet-clair; }
+.table-cell { -fx-alignment: center-left; -fx-padding: 0 0 0 23px; -fx-border-width: 0; -fx-font-size: 15px; -fx-text-fill: -texte; }
+.colonne-nom.table-cell { -fx-font-family: "Inter Medium"; }
+.colonne-visite.table-cell { -fx-text-fill: -gris; }
+.points-atteints.table-cell { -fx-text-fill: -vert; -fx-font-family: "Inter SemiBold"; }
+
+/* Fiche client */
+.fiche { -fx-min-width: 336px; -fx-max-width: 336px; -fx-pref-width: 336px; -fx-padding: 24px 23px 23px 23px; }
+.fiche-nom { -fx-font-family: "Inter SemiBold"; -fx-font-size: 20px; -fx-padding: 0 0 4px 0; }
+.ronds { -fx-spacing: 12px; -fx-padding: 28px 0 14px 0; }
+.rond-plein { -fx-fill: -violet; }
+.rond-vide { -fx-fill: white; -fx-stroke: #C9CDD6; -fx-stroke-width: 1.5px; -fx-stroke-type: inside; }
+.fiche-points { -fx-font-family: "Inter SemiBold"; -fx-font-size: 24px; -fx-padding: 0 0 4px 0; }
+.fiche .sous-titre { -fx-padding: 20px 0 14px 0; }
+.fiche .texte-secondaire { -fx-padding: 0; }
+.historique { -fx-spacing: 14px; }
+
+/* Barre de défilement fine et discrète */
+.scroll-bar, .scroll-bar .track, .scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-background-color: transparent; -fx-border-color: transparent; }
+.scroll-bar:vertical { -fx-pref-width: 10px; -fx-padding: 2px; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-shape: ""; -fx-padding: 0; }
+.scroll-bar .thumb { -fx-background-color: #C9CDD6; -fx-background-insets: 0; -fx-background-radius: 4px; }
